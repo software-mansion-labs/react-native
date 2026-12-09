@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: read
+  actions: read
+  id-token: write
 
 jobs:
   prebuild_apple_dependencies:
@@ -79,6 +81,7 @@ jobs:
     needs: build_rntester_app
     uses: ./.github/workflows/e2e-ios-rntester.yml
     with:
+      argent-label: software-mansion-labs.e2e-maestro
       fail-on-error: true
     secrets: inherit
 
@@ -86,5 +89,6 @@ jobs:
     needs: build_templateapp
     uses: ./.github/workflows/e2e-ios-templateapp.yml
     with:
+      argent-label: software-mansion-labs.e2e-maestro
       fail-on-error: true
     secrets: inherit

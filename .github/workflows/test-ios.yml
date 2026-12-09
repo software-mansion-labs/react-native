@@ -51,7 +51,7 @@ jobs:
     needs: test_rntester
     uses: ./.github/workflows/e2e-ios-rntester.yml
     with:
-      argent-label: facebook.test-all
+      argent-label: software-mansion-labs.test-all
     secrets: inherit
 
   # Each flow already gets a retry inside the job, so a flow that failed is
@@ -62,7 +62,7 @@ jobs:
     if: ${{ always() && needs.test_e2e_rntester.outputs.retryable == 'true' }}
     uses: ./.github/workflows/e2e-ios-rntester.yml
     with:
-      argent-label: facebook.test-all
+      argent-label: software-mansion-labs.test-all
       retry-attempt: 1
     secrets: inherit
 
@@ -71,7 +71,7 @@ jobs:
     if: ${{ always() && needs.test_e2e_rntester_retry_1.outputs.retryable == 'true' }}
     uses: ./.github/workflows/e2e-ios-rntester.yml
     with:
-      argent-label: facebook.test-all
+      argent-label: software-mansion-labs.test-all
       fail-on-error: true
       retry-attempt: 2
     secrets: inherit
@@ -133,7 +133,7 @@ jobs:
     if: ${{ !cancelled() && (needs.build_templateapp.outputs.status == 'success' || needs.build_templateapp_retry_1.outputs.status == 'success' || needs.build_templateapp_retry_2.outputs.status == 'success') }}
     uses: ./.github/workflows/e2e-ios-templateapp.yml
     with:
-      argent-label: facebook.test-all
+      argent-label: software-mansion-labs.test-all
     secrets: inherit
 
   test_e2e_templateapp_retry_1:
@@ -141,7 +141,7 @@ jobs:
     if: ${{ !cancelled() && (needs.test_e2e_templateapp.outputs.status == 'failure' || needs.test_e2e_templateapp.result == 'failure') }}
     uses: ./.github/workflows/e2e-ios-templateapp.yml
     with:
-      argent-label: facebook.test-all
+      argent-label: software-mansion-labs.test-all
       flavors: ${{ needs.test_e2e_templateapp.outputs.failed-flavors || '["Debug", "Release"]' }}
       previous-results: ${{ needs.test_e2e_templateapp.outputs.results || '{}' }}
       retry-attempt: 1
@@ -152,7 +152,7 @@ jobs:
     if: ${{ !cancelled() && (needs.test_e2e_templateapp_retry_1.outputs.status == 'failure' || needs.test_e2e_templateapp_retry_1.result == 'failure') }}
     uses: ./.github/workflows/e2e-ios-templateapp.yml
     with:
-      argent-label: facebook.test-all
+      argent-label: software-mansion-labs.test-all
       flavors: ${{ needs.test_e2e_templateapp_retry_1.outputs.failed-flavors || '["Debug", "Release"]' }}
       previous-results: ${{ needs.test_e2e_templateapp_retry_1.outputs.results || '{}' }}
       retry-attempt: 2
